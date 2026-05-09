@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HỆ THỐNG AI - ĐỘNG VẬT QUÝ HIẾM TÂY NINH</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        body { background: linear-gradient(135deg, #0f766e, #4ade80); }
+        .card { transition: all 0.3s; }
+        .card:hover { transform: translateY(-8px); box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1); }
+        img { transition: transform 0.3s; }
+        .card:hover img { transform: scale(1.05); }
+    </style>
+</head>
+<body class="min-h-screen text-gray-800">
+    <div class="max-w-5xl mx-auto bg-white shadow-2xl rounded-3xl overflow-hidden mt-4 mb-8">
+        
+        <header class="bg-gradient-to-r from-teal-700 to-emerald-600 text-white py-12 text-center">
+            <h1 class="text-4xl font-bold mb-2">🤖 HỆ THỐNG ĐỊNH DANH ĐỘNG VẬT QUÝ HIẾM</h1>
+            <p class="text-xl">🌿 Tây Ninh - Trên nền tảng Trí tuệ Nhân tạo 🧠</p>
+            <p class="mt-2">📚 Dự án Công nghệ - Lớp 11A4</p>
+        </header>
+
+        <div class="p-8">
+            <!-- Nhận diện -->
+            <div class="mb-12">
+                <h2 class="text-3xl font-bold text-teal-700 mb-6 flex items-center gap-3">
+                    📸 NHẬN DIỆN NGAY
+                </h2>
+                <div class="flex flex-wrap gap-4 justify-center">
+                    <button onclick="init()" class="bg-teal-600 hover:bg-teal-700 text-white px-8 py-4 rounded-2xl text-lg font-medium flex items-center gap-2">
+                        📹 Bật Webcam
+                    </button>
+                    <button onclick="document.getElementById('upload').click()" class="bg-emerald-600 hover:bg-emerald-700 text-white px-8 py-4 rounded-2xl text-lg font-medium flex items-center gap-2">
+                        📤 Tải ảnh lên
+                    </button>
+                </div>
+                <input type="file" id="upload" accept="image/*" class="hidden" onchange="predictImage(event)">
+                
+                <div id="webcam-container" class="mt-8 flex justify-center"></div>
+                <div id="result" class="mt-6 text-center text-2xl font-bold text-teal-700 min-h-[80px]"></div>
+            </div>
+
+            <!-- Hình ảnh -->
+            <h2 class="text-3xl font-bold text-teal-700 mb-6">🐾 4 Loài Động Vật Quý Hiếm</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Khỉ đuôi lợn -->
+                <div class="card bg-white border border-teal-100 rounded-2xl overflow-hidden shadow">
+<img src="https://media.istockphoto.com/id/1303623601/vi/anh/kh%E1%BB…x612&w=0&k=20&c=JVsKKNvtyyVdABSknSwmxJaG6FHna3je4RyiHKoCoSA=" 
+                         alt="Khỉ đuôi lợn" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="font-bold text-lg">🐒 Khỉ đuôi lợn</h3>
+                        <p class="text-sm text-gray-600">Macaca leonina</p>
+                    </div>
+                </div>
+                
+                <!-- Voọc chà vá chân đen -->
+                <div class="card bg-white border border-teal-100 rounded-2xl overflow-hidden shadow">
+                    <img src="https://tmso.baotanglamdong.com.vn/wp-content/uploads/2021/10/CHA-VA-CHAN-DEN.jpg" 
+                         alt="Voọc chà vá chân đen" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="font-bold text-lg">🐵 Voọc chà vá chân đen</h3>
+                        <p class="text-sm text-gray-600">Pygathrix nigripes</p>
+                    </div>
+                </div>
+                
+                <!-- Sếu đầu đỏ -->
+                <div class="card bg-white border border-teal-100 rounded-2xl overflow-hidden shadow">
+                    <img src="https://static.vinwonders.com/2022/11/seu-dau-do-1-1.jpg" 
+                         alt="Sếu đầu đỏ" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="font-bold text-lg">🪶 Sếu đầu đỏ</h3>
+                        <p class="text-sm text-gray-600">Grus antigone</p>
+                    </div>
+                </div>
+                
+                <!-- Cu li nhỏ -->
+                <div class="card bg-white border border-teal-100 rounded-2xl overflow-hidden shadow">
+                    <img src="https://i.khoahoc.tv/photos/image/2017/05/10/culi-1.jpg" 
+                         alt="Cu li nhỏ" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="font-bold text-lg">🐻 Cu li nhỏ</h3>
+                        <p class="text-sm text-gray-600">Nycticebus pygmaeus</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Các phần khác -->
+            <div class="mt-12 bg-red-50 border border-red-200 p-8 rounded-3xl">
+                <h2 class="text-2xl font-bold text-red-700 mb-6 flex items-center gap-3">📖 TÌNH TRẠNG BẢO TỒN</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm">
+                    <div><strong>🐒 Khỉ đuôi lợn</strong> — Nguy cấp (EN)</div>
+                    <div><strong>🐵 Voọc chà vá chân đen</strong> — Cực kỳ nguy cấp (CR)</div>
+<div><strong>🪶 Sếu đầu đỏ</strong> — Nguy cấp (EN)</div>
+                    <div><strong>🐻 Cu li nhỏ</strong> — Nguy cấp (EN)</div>
+                </div>
+            </div>
+
+            <div class="mt-8 bg-emerald-50 p-8 rounded-3xl">
+                <h2 class="text-2xl font-bold text-emerald-700 mb-4">🌳 Vườn Quốc gia Lò Gò - Xa Mát & Núi Bà Đen</h2>
+                <p class="leading-relaxed">Các khu vực bảo tồn quan trọng của tỉnh Tây Ninh.</p>
+            </div>
+        </div>
+
+        <footer class="bg-teal-900 text-white py-6 text-center">
+            🌟 Dự án Công nghệ Lớp 11A4 • AI NHẬN BIẾT-CHÚNG TA BẢO VỆ
+        </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest/dist/tf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@latest/dist/teachablemachine-image.min.js"></script>
+
+    <script>
+        let model, webcam, maxPredictions;
+        const modelURL = "https://teachablemachine.withgoogle.com/models/zNGSJOAK_/";
+
+        async function init() {
+            model = await tmImage.load(modelURL + "model.json", modelURL + "metadata.json");
+            maxPredictions = model.getTotalClasses();
+
+            webcam = new tmImage.Webcam(480, 480, true);
+            await webcam.setup();
+            await webcam.play();
+            document.getElementById("webcam-container").innerHTML = "";
+            document.getElementById("webcam-container").appendChild(webcam.canvas);
+            window.requestAnimationFrame(loop);
+        }
+
+        async function loop() {
+            webcam.update();
+            const predictions = await model.predict(webcam.canvas);
+            let highest = predictions[0];
+            predictions.forEach(p => { if (p.probability > highest.probability) highest = p; });
+
+            document.getElementById("result").innerHTML = `
+                <span class="text-3xl">🔍 ${highest.className}</span><br>
+                <span class="text-xl text-emerald-600">Xác suất: ${(highest.probability * 100).toFixed(1)}%</span>
+            `;
+            window.requestAnimationFrame(loop);
+        }
+
+        async function predictImage(e) {
+            if (!model) return alert("Vui lòng bật Webcam trước!");
+            const img = document.createElement("img");
+            img.src = URL.createObjectURL(e.target.files[0]);
+            img.onload = async () => {
+                const predictions = await model.predict(img);
+                let highest = predictions[0];
+                predictions.forEach(p => { if (p.probability > highest.probability) highest = p; });
+                document.getElementById("result").innerHTML = `
+                    <span class="text-3xl">🔍 ${highest.className}</span><br>
+                    <span class="text-xl text-emerald-600">Xác suất: ${(highest.probability * 100).toFixed(1)}%</span>
+                `;
+            };
+}
+    </script>
+</body>
+</html>
